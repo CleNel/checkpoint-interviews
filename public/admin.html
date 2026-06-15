@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Checkpoint</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-name"><a href="/">Checkpoint</a></div>
+  </header>
+
+  <div class="admin-wrap">
+    <h1>Admin Panel</h1>
+
+    <!-- Auth gate -->
+    <div id="auth-gate" class="auth-gate">
+      <div class="field">
+        <label for="password-input">Password</label>
+        <input type="password" id="password-input" placeholder="Enter admin password" />
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" id="login-btn">Unlock</button>
+      </div>
+      <div id="auth-msg" class="form-msg hidden"></div>
+    </div>
+
+    <!-- Admin panel (hidden until authenticated) -->
+    <div id="admin-panel" class="hidden">
+
+      <!-- Interview form -->
+      <div class="admin-panel">
+        <div class="field">
+          <label for="field-title">Interview Title</label>
+          <input type="text" id="field-title" placeholder="e.g. A Conversation with Jane Doe of Studio X" />
+        </div>
+        <div class="field">
+          <label for="field-banner">Banner Image URL</label>
+          <input type="url" id="field-banner" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label for="field-date">Published Date</label>
+          <input type="date" id="field-date" />
+        </div>
+
+        <div class="field">
+          <label>Interview Content</label>
+          <div id="exchanges-list" class="exchanges-list"></div>
+          <button class="btn-secondary" id="add-exchange-btn" type="button">+ Add Exchange</button>
+        </div>
+
+        <div class="btn-row" style="margin-top:1.4rem;">
+          <button class="btn-primary" id="submit-btn">Publish Interview</button>
+          <button class="btn-secondary" id="cancel-edit-btn" style="display:none;">Cancel Edit</button>
+        </div>
+        <div id="form-msg" class="form-msg hidden"></div>
+      </div>
+
+      <!-- Existing interviews -->
+      <div class="admin-interviews-list">
+        <h2>Published Interviews</h2>
+        <div id="admin-interviews"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Hidden field to track the interview being edited -->
+  <input type="hidden" id="editing-id" value="" />
+
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>
