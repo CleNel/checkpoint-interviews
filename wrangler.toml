@@ -5,4 +5,4 @@ compatibility_date = "2024-01-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "checkpoint-interviews"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "b1ee0d98-a523-4df1-9b6c-6322bac1e1f7"
