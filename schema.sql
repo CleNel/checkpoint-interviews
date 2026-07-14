@@ -15,3 +15,15 @@ CREATE TABLE IF NOT EXISTS segments (
   text TEXT NOT NULL,
   FOREIGN KEY (interview_id) REFERENCES interviews(id)
 );
+
+CREATE TABLE IF NOT EXISTS articles (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  slug TEXT UNIQUE NOT NULL,
+  banner_url TEXT DEFAULT '',
+  published_date TEXT NOT NULL,
+  body TEXT NOT NULL,
+  tags TEXT DEFAULT '',
+  word_count INTEGER DEFAULT 0,
+  published INTEGER DEFAULT 1
+);

@@ -30,45 +30,88 @@
     <!-- Admin panel (hidden until authenticated) -->
     <div id="admin-panel" class="hidden">
 
-      <!-- Interview form -->
-      <div class="admin-panel">
-        <div class="field">
-          <label for="field-title">Interview Title</label>
-          <input type="text" id="field-title" placeholder="e.g. A Conversation with Jane Doe of Studio X" />
-        </div>
-        <div class="field">
-          <label for="field-banner">Banner Image URL</label>
-          <input type="url" id="field-banner" placeholder="https://..." />
-        </div>
-        <div class="field">
-          <label for="field-date">Published Date</label>
-          <input type="date" id="field-date" />
-        </div>
+      <!-- Tab switcher -->
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="interview">New Interview</button>
+        <button class="tab-btn" data-tab="article">New Article</button>
+      </div>
 
+      <!-- Interview form -->
+      <div id="form-interview" class="admin-panel">
+        <div class="field">
+          <label for="iv-title">Interview Title</label>
+          <input type="text" id="iv-title" placeholder="e.g. A Conversation with Jane Doe of Studio X" />
+        </div>
+        <div class="field">
+          <label for="iv-banner">Banner Image URL</label>
+          <input type="url" id="iv-banner" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label for="iv-date">Published Date</label>
+          <input type="date" id="iv-date" />
+        </div>
         <div class="field">
           <label>Interview Content</label>
           <div id="exchanges-list" class="exchanges-list"></div>
           <button class="btn-secondary" id="add-exchange-btn" type="button">+ Add Exchange</button>
         </div>
-
         <div class="btn-row" style="margin-top:1.4rem;">
-          <button class="btn-primary" id="submit-btn">Publish Interview</button>
-          <button class="btn-secondary" id="cancel-edit-btn" style="display:none;">Cancel Edit</button>
+          <button class="btn-primary" id="iv-submit-btn">Publish Interview</button>
+          <button class="btn-secondary" id="iv-cancel-btn" style="display:none;">Cancel Edit</button>
         </div>
-        <div id="form-msg" class="form-msg hidden"></div>
+        <div id="iv-form-msg" class="form-msg hidden"></div>
       </div>
 
-      <!-- Existing interviews -->
+      <!-- Article form -->
+      <div id="form-article" class="admin-panel hidden">
+        <div class="field">
+          <label for="ar-title">Article Title</label>
+          <input type="text" id="ar-title" placeholder="e.g. Why Indie Games Are Thriving in 2026" />
+        </div>
+        <div class="field">
+          <label for="ar-banner">Banner Image URL <span style="color:var(--text-secondary);font-weight:normal;">(optional)</span></label>
+          <input type="url" id="ar-banner" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label for="ar-date">Published Date</label>
+          <input type="date" id="ar-date" />
+        </div>
+        <div class="field">
+          <label>Tags</label>
+          <div class="tag-selector">
+            <div class="tag-presets" id="tag-presets"></div>
+            <div class="custom-tag-row">
+              <input type="text" id="custom-tag-input" placeholder="Custom tag..." />
+              <button class="btn-secondary" id="add-custom-tag-btn" type="button">Add</button>
+            </div>
+            <div class="selected-tags" id="selected-tags"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ar-body">Article Body</label>
+          <p style="font-family:var(--font-ui);font-size:0.68rem;color:var(--text-secondary);margin-bottom:0.5rem;">
+            Separate paragraphs with a blank line. Use <code style="color:var(--accent);">## Heading</code> for subheadings and <code style="color:var(--accent);">**bold**</code> for emphasis.
+          </p>
+          <textarea id="ar-body" style="min-height:300px;" placeholder="Write your article here..."></textarea>
+        </div>
+        <div class="btn-row" style="margin-top:1.4rem;">
+          <button class="btn-primary" id="ar-submit-btn">Publish Article</button>
+          <button class="btn-secondary" id="ar-cancel-btn" style="display:none;">Cancel Edit</button>
+        </div>
+        <div id="ar-form-msg" class="form-msg hidden"></div>
+      </div>
+
+      <!-- Published content list -->
       <div class="admin-interviews-list">
-        <h2>Published Interviews</h2>
-        <div id="admin-interviews"></div>
+        <h2>Published Content</h2>
+        <div id="admin-content"></div>
       </div>
 
     </div>
   </div>
 
-  <!-- Hidden field to track the interview being edited -->
   <input type="hidden" id="editing-id" value="" />
+  <input type="hidden" id="editing-type" value="" />
 
   <script src="/assets/js/admin.js"></script>
 </body>
