@@ -1,3 +1,5 @@
+import { saveBannerImage } from '../_lib/banner.js';
+
 export async function onRequest(context) {
   const { request, env } = context;
   const method = request.method.toUpperCase();
@@ -34,11 +36,12 @@ export async function onRequest(context) {
 
     const slug = toSlug(title);
     const id = slug;
+    const storedBannerUrl = await saveBannerImage(env, banner_url, '');
 
     await env.DB.prepare(
       `INSERT INTO interviews (id, title, slug, banner_url, published_date, published)
        VALUES (?, ?, ?, ?, ?, 1)`
-    ).bind(id, title.trim(), slug, banner_url.trim(), published_date).run();
+    ).bind(id, title.trim(), slug, storedBannerUrl, published_date).run();
 
     for (let i = 0; i < segments.length; i++) {
       const seg = segments[i];

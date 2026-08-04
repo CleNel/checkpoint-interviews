@@ -1,3 +1,5 @@
+import { saveBannerImage, deleteStoredImage } from '../../_lib/banner.js';
+
 export async function onRequest(context) {
   const { request, env, params } = context;
   const method = request.method.toUpperCase();
@@ -38,14 +40,16 @@ export async function onRequest(context) {
     }
 
     const existing = await env.DB.prepare(
-      `SELECT id FROM interviews WHERE slug = ?`
+      `SELECT id, banner_url FROM interviews WHERE slug = ?`
     ).bind(id).first();
 
     if (!existing) return json({ error: 'Not found.' }, corsHeaders, 404);
 
+    const storedBannerUrl = await saveBannerImage(env, banner_url, existing.banner_url);
+
     await env.DB.prepare(
       `UPDATE interviews SET title = ?, banner_url = ?, published_date = ? WHERE slug = ?`
-    ).bind(title.trim(), banner_url.trim(), published_date, id).run();
+    ).bind(title.trim(), storedBannerUrl, published_date, id).run();
 
     await env.DB.prepare(`DELETE FROM segments WHERE interview_id = ?`).bind(existing.id).run();
 
@@ -63,13 +67,14 @@ export async function onRequest(context) {
     if (!isAuthed(request, env)) return unauthorized(corsHeaders);
 
     const existing = await env.DB.prepare(
-      `SELECT id FROM interviews WHERE slug = ?`
+      `SELECT id, banner_url FROM interviews WHERE slug = ?`
     ).bind(id).first();
 
     if (!existing) return json({ error: 'Not found.' }, corsHeaders, 404);
 
     await env.DB.prepare(`DELETE FROM segments WHERE interview_id = ?`).bind(existing.id).run();
     await env.DB.prepare(`DELETE FROM interviews WHERE id = ?`).bind(existing.id).run();
+    await deleteStoredImage(env, existing.banner_url);
 
     return json({ deleted: true }, corsHeaders);
   }

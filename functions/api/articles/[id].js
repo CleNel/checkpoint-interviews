@@ -1,3 +1,5 @@
+import { saveBannerImage, deleteStoredImage } from '../../_lib/banner.js';
+
 export async function onRequest(context) {
   const { request, env, params } = context;
   const method = request.method.toUpperCase();
@@ -34,17 +36,18 @@ export async function onRequest(context) {
     }
 
     const existing = await env.DB.prepare(
-      `SELECT id FROM articles WHERE slug = ?`
+      `SELECT id, banner_url FROM articles WHERE slug = ?`
     ).bind(id).first();
 
     if (!existing) return json({ error: 'Not found.' }, corsHeaders, 404);
 
     const wordCount = articleBody.trim().split(/\s+/).length;
     const tagsStr = Array.isArray(tags) ? tags.join(',') : (tags || '');
+    const storedBannerUrl = await saveBannerImage(env, banner_url, existing.banner_url);
 
     await env.DB.prepare(
       `UPDATE articles SET title = ?, banner_url = ?, published_date = ?, body = ?, tags = ?, word_count = ? WHERE slug = ?`
-    ).bind(title.trim(), (banner_url || '').trim(), published_date, articleBody, tagsStr, wordCount, id).run();
+    ).bind(title.trim(), storedBannerUrl, published_date, articleBody, tagsStr, wordCount, id).run();
 
     return json({ slug: id }, corsHeaders);
   }
@@ -53,12 +56,13 @@ export async function onRequest(context) {
     if (!isAuthed(request, env)) return unauthorized(corsHeaders);
 
     const existing = await env.DB.prepare(
-      `SELECT id FROM articles WHERE slug = ?`
+      `SELECT id, banner_url FROM articles WHERE slug = ?`
     ).bind(id).first();
 
     if (!existing) return json({ error: 'Not found.' }, corsHeaders, 404);
 
     await env.DB.prepare(`DELETE FROM articles WHERE id = ?`).bind(existing.id).run();
+    await deleteStoredImage(env, existing.banner_url);
     return json({ deleted: true }, corsHeaders);
   }
 

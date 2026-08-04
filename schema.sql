@@ -27,3 +27,10 @@ CREATE TABLE IF NOT EXISTS articles (
   word_count INTEGER DEFAULT 0,
   published INTEGER DEFAULT 1
 );
+
+CREATE TABLE IF NOT EXISTS images (
+  id TEXT PRIMARY KEY,
+  mime TEXT NOT NULL,
+  data BLOB NOT NULL,
+  created_at TEXT NOT NULL
+);

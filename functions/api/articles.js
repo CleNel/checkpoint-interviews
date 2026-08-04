@@ -1,3 +1,5 @@
+import { saveBannerImage } from '../_lib/banner.js';
+
 export async function onRequest(context) {
   const { request, env } = context;
   const method = request.method.toUpperCase();
@@ -36,11 +38,12 @@ export async function onRequest(context) {
     const id = slug;
     const wordCount = articleBody.trim().split(/\s+/).length;
     const tagsStr = Array.isArray(tags) ? tags.join(',') : (tags || '');
+    const storedBannerUrl = await saveBannerImage(env, banner_url, '');
 
     await env.DB.prepare(
       `INSERT INTO articles (id, title, slug, banner_url, published_date, body, tags, word_count, published)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)`
-    ).bind(id, title.trim(), slug, (banner_url || '').trim(), published_date, articleBody, tagsStr, wordCount).run();
+    ).bind(id, title.trim(), slug, storedBannerUrl, published_date, articleBody, tagsStr, wordCount).run();
 
     return json({ slug }, corsHeaders, 201);
   }
